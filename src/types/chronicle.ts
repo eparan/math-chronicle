@@ -62,6 +62,7 @@ export interface MathEntity {
   periodDisplay: string;
   tagline: string;
   bio: string;
+  imageUrl?: string;
   fields: MathField[];
   references: string[];
   /** 반드시 시간순(year 오름차순)으로 정렬된 주요 업적 */

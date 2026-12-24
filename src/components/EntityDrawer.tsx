@@ -1,10 +1,12 @@
 import { CSSProperties, useEffect, useMemo, useRef } from 'react';
 import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import { ERA_MAP, FIELD_MAP } from '../data/eras';
+import { PORTRAIT_MAP } from '../data/portraits';
 import { MathEntity, ThemeMode } from '../types/chronicle';
 import { getContemporaries } from '../utils/contemporaries';
 import { formatShortYear } from '../utils/timelineScale';
 import { MathFormula } from './MathFormula';
+import { EntityPortrait } from './EntityPortrait';
 
 interface EntityDrawerProps {
   entity: MathEntity | null;
@@ -123,14 +125,28 @@ export function EntityDrawer({
             </div>
           </div>
 
-          <h2 className="drawer-title">{entity.nameKo}</h2>
-          <p className="drawer-subtitle">{entity.nameOriginal}</p>
-          <div className="drawer-period-row">
-            <span className="drawer-period tabular-nums">{entity.periodDisplay}</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <MapPin size={13} />
-              {entity.region}
-            </span>
+          <div className="drawer-identity">
+            <EntityPortrait
+              entity={entity}
+              size="lg"
+              accentColor={eraColor}
+            />
+            <div className="drawer-identity-text">
+              <h2 className="drawer-title">{entity.nameKo}</h2>
+              <p className="drawer-subtitle">{entity.nameOriginal}</p>
+              <div className="drawer-period-row">
+                <span className="drawer-period tabular-nums">{entity.periodDisplay}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <MapPin size={13} />
+                  {entity.region}
+                </span>
+              </div>
+              {PORTRAIT_MAP[entity.id]?.caption && (
+                <p className="drawer-portrait-caption">
+                  도판: {PORTRAIT_MAP[entity.id].caption}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
@@ -204,36 +220,51 @@ export function EntityDrawer({
               </p>
             ) : (
               <div className="contemporaries-grid">
-                {contemporaries.map((match) => (
-                  <button
-                    key={match.entity.id}
-                    type="button"
-                    className="contemporary-chip"
-                    onClick={() => onSelectContemporary(match.entity)}
-                  >
-                    <div>
-                      <div className="contemporary-name">
-                        {match.entity.nameKo}
-                        {match.entity.type === 'civilization' && (
-                          <span
-                            className="entity-type-tag"
-                            style={{ marginLeft: 6 }}
-                          >
-                            문명·학파
-                          </span>
-                        )}
+                {contemporaries.map((match) => {
+                  const matchEra = ERA_MAP.get(match.entity.era);
+                  const matchColor = matchEra
+                    ? theme === 'dark'
+                      ? matchEra.colorDark
+                      : matchEra.colorLight
+                    : '#b45309';
+                  return (
+                    <button
+                      key={match.entity.id}
+                      type="button"
+                      className="contemporary-chip"
+                      onClick={() => onSelectContemporary(match.entity)}
+                    >
+                      <div className="contemporary-chip-left">
+                        <EntityPortrait
+                          entity={match.entity}
+                          size="sm"
+                          accentColor={matchColor}
+                        />
+                        <div>
+                          <div className="contemporary-name">
+                            {match.entity.nameKo}
+                            {match.entity.type === 'civilization' && (
+                              <span
+                                className="entity-type-tag"
+                                style={{ marginLeft: 6 }}
+                              >
+                                문명·학파
+                              </span>
+                            )}
+                          </div>
+                          <div className="contemporary-period tabular-nums">
+                            {match.entity.periodDisplay}
+                          </div>
+                        </div>
                       </div>
-                      <div className="contemporary-period tabular-nums">
-                        {match.entity.periodDisplay}
-                      </div>
-                    </div>
-                    <span className="overlap-pill tabular-nums">
-                      약 {match.overlapYears}년 중복 (
-                      {formatShortYear(match.overlapStart)}–
-                      {formatShortYear(match.overlapEnd)})
-                    </span>
-                  </button>
-                ))}
+                      <span className="overlap-pill tabular-nums">
+                        약 {match.overlapYears}년 중복 (
+                        {formatShortYear(match.overlapStart)}–
+                        {formatShortYear(match.overlapEnd)})
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -247,6 +278,9 @@ export function EntityDrawer({
               {entity.references.map((ref) => (
                 <li key={ref}>{ref}</li>
               ))}
+              {PORTRAIT_MAP[entity.id] && (
+                <li>초상·도판 이미지: {PORTRAIT_MAP[entity.id].source}</li>
+              )}
             </ul>
           </section>
         </div>

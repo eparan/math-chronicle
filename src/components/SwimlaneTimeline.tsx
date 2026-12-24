@@ -22,6 +22,7 @@ import {
   formatShortYear,
   getAxisTicks,
 } from '../utils/timelineScale';
+import { EntityPortrait } from './EntityPortrait';
 
 interface SwimlaneTimelineProps {
   entities: MathEntity[];
@@ -41,7 +42,7 @@ interface HoveredAchievement {
   y: number;
 }
 
-const LANE_HEIGHT = 58;
+const LANE_HEIGHT = 62;
 
 function compactYears(entity: MathEntity): string {
   const s = formatShortYear(entity.startYear);
@@ -361,15 +362,22 @@ export function SwimlaneTimeline({
                   aria-label={`${entity.nameKo} (${entity.periodDisplay}), 주요 업적 ${entity.achievements.length}건`}
                 >
                   {!item.externalLabel && (
-                    <div className="entity-bar-label">
-                      <span className="entity-bar-name">{entity.nameKo}</span>
-                      {entity.type === 'civilization' && (
-                        <span className="entity-type-tag">문명·학파</span>
-                      )}
-                      <span className="entity-bar-years tabular-nums">
-                        {compactYears(entity)}
-                      </span>
-                    </div>
+                    <>
+                      <EntityPortrait
+                        entity={entity}
+                        size="xs"
+                        accentColor={color}
+                      />
+                      <div className="entity-bar-label">
+                        <span className="entity-bar-name">{entity.nameKo}</span>
+                        {entity.type === 'civilization' && (
+                          <span className="entity-type-tag">문명·학파</span>
+                        )}
+                        <span className="entity-bar-years tabular-nums">
+                          {compactYears(entity)}
+                        </span>
+                      </div>
+                    </>
                   )}
 
                   {/* 인물 생존기간 막대 위의 시간순 업적 마커(◆) */}
@@ -413,6 +421,11 @@ export function SwimlaneTimeline({
                     className="entity-external-label"
                     onClick={() => onSelectEntity(entity)}
                   >
+                    <EntityPortrait
+                      entity={entity}
+                      size="xs"
+                      accentColor={color}
+                    />
                     <span className="entity-bar-name">{entity.nameKo}</span>
                     <span className="entity-bar-years tabular-nums">
                       {compactYears(entity)}

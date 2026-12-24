@@ -4,6 +4,7 @@ import { ERAS, FIELD_MAP } from '../data/eras';
 import { EraId, MathEntity, ThemeMode } from '../types/chronicle';
 import { getContemporaries } from '../utils/contemporaries';
 import { MathFormula } from './MathFormula';
+import { EntityPortrait } from './EntityPortrait';
 
 interface ChronologicalListProps {
   entities: MathEntity[];
@@ -119,30 +120,37 @@ export function ChronologicalList({
                       }`}
                     >
                       <div className="entity-card-header">
-                        <div>
-                          <div className="entity-card-name-row">
-                            <h3 className="entity-card-name">{entity.nameKo}</h3>
-                            <span className="entity-card-original">
-                              {entity.nameOriginal}
-                            </span>
-                            {entity.type === 'civilization' && (
-                              <span className="entity-type-tag">문명·학파</span>
-                            )}
-                          </div>
-                          <div className="entity-card-meta">
-                            <span
-                              className="tabular-nums"
-                              style={{ fontWeight: 700, color: 'var(--text-primary)' }}
-                            >
-                              {entity.periodDisplay}
-                            </span>
-                            <span>·</span>
-                            <span>{entity.region}</span>
-                            {entity.fields.map((f) => (
-                              <span key={f} className="field-tag">
-                                {FIELD_MAP.get(f)?.shortLabel ?? f}
+                        <div className="entity-card-identity">
+                          <EntityPortrait
+                            entity={entity}
+                            size="md"
+                            accentColor={color}
+                          />
+                          <div>
+                            <div className="entity-card-name-row">
+                              <h3 className="entity-card-name">{entity.nameKo}</h3>
+                              <span className="entity-card-original">
+                                {entity.nameOriginal}
                               </span>
-                            ))}
+                              {entity.type === 'civilization' && (
+                                <span className="entity-type-tag">문명·학파</span>
+                              )}
+                            </div>
+                            <div className="entity-card-meta">
+                              <span
+                                className="tabular-nums"
+                                style={{ fontWeight: 700, color: 'var(--text-primary)' }}
+                              >
+                                {entity.periodDisplay}
+                              </span>
+                              <span>·</span>
+                              <span>{entity.region}</span>
+                              {entity.fields.map((f) => (
+                                <span key={f} className="field-tag">
+                                  {FIELD_MAP.get(f)?.shortLabel ?? f}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
 

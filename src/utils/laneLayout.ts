@@ -17,8 +17,8 @@ export interface LaneLayoutResult {
 }
 
 const MIN_VISUAL_BAR_WIDTH = 14;
-const INTERNAL_LABEL_THRESHOLD = 136;
-const MIN_RESERVED_FOOTPRINT = 178;
+const INTERNAL_LABEL_THRESHOLD = 158;
+const MIN_RESERVED_FOOTPRINT = 196;
 const HORIZONTAL_GAP_PX = 18;
 
 /**
